@@ -1,0 +1,18 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: r1
+              uri: http://localhost:8081
+              predicates:
+                - name: Path
+                  args:
+                    pattern: /api/customers/**
+            - id: r2
+              uri: http://localhost:8082
+              predicates:
+                - name: Path
+                  args:
+                    pattern: /api/products/**
